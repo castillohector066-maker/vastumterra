@@ -1,0 +1,146 @@
+/* Piezas compartidas. Otros módulos las reutilizan con `composes`. */
+
+/* ── Tarjeta ── */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.cardHover:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(47, 123, 255, 0.12);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Botones ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-button);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s, box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btnPrimary {
+  composes: btn;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(47, 123, 255, 0.35);
+}
+.btnPrimary:hover:not(:disabled) { box-shadow: var(--accent-glow); transform: translateY(-1px); }
+
+.btnSecondary {
+  composes: btn;
+  background: var(--panel-2);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.btnSecondary:hover:not(:disabled) { background: var(--panel-3); border-color: rgba(34, 211, 238, 0.45); }
+
+.btnDanger {
+  composes: btn;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.btnDanger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+
+/* ── Estados ── */
+.statusBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+  animation: fadeUp 0.25s ease-out;
+}
+.info    { background: rgba(47, 123, 255, 0.10); color: #bcd3ff; border-color: rgba(47, 123, 255, 0.35); }
+.success { background: rgba(34, 197, 94, 0.10);  color: #bbf7d0; border-color: rgba(34, 197, 94, 0.35); }
+.warning { background: rgba(245, 158, 11, 0.10); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+.error   { background: rgba(239, 68, 68, 0.10);  color: #fecaca; border-color: rgba(239, 68, 68, 0.35); }
+.loading { background: rgba(245, 158, 11, 0.10); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+.ready   { background: rgba(34, 197, 94, 0.10);  color: #bbf7d0; border-color: rgba(34, 197, 94, 0.35); }
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Notificaciones ── */
+.toastStack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 40px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: rgba(12, 21, 38, 0.96);
+  border: 1px solid var(--line-strong);
+  border-left-width: 3px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-pop);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  animation: fadeUp 0.25s ease-out;
+}
+.toast_info    { border-left-color: var(--accent); }
+.toast_success { border-left-color: var(--ok); }
+.toast_warning { border-left-color: var(--warn); }
+.toast_error   { border-left-color: var(--danger); }
+.toast_info .toastIcon    { color: var(--accent-2); }
+.toast_success .toastIcon { color: var(--ok); }
+.toast_warning .toastIcon { color: var(--warn); }
+.toast_error .toastIcon   { color: var(--danger); }
+
+.toastIcon { display: flex; padding-top: 1px; }
+.toastText { flex: 1; line-height: 1.45; }
+.toastClose {
+  display: flex;
+  background: none;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 6px;
+}
+.toastClose:hover { color: var(--text); background: var(--panel-3); }

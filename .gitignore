@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+
+# ONNX Runtime WASM files (generated via setup:wasm script)
+apps/poc-detection/public/ort-wasm*.wasm
+apps/poc-detection/public/ort-wasm*.mjs
+apps/mobile/public/ort-wasm*.wasm
+apps/mobile/public/ort-wasm*.mjs
+
+# Rust build artifacts
+apps/mobile/src-tauri/target/
+
+# COCO generic model (not needed, only TACO model goes in the repo)
+apps/poc-detection/public/models/yolo11n.onnx
+
+# TACO model — se genera entrenando. Descomenta la línea de abajo si prefieres
+# no commitear el modelo y distribuirlo por otro medio:
+# apps/poc-detection/public/models/yolo11n-taco.onnx
+
+# Python / ML training artifacts
+TACO-dataset-1/
+runs/
+*.pt
+yolo11n.onnx
+__pycache__/
+*.pyc
+.Python
+
+# Vite / TypeScript cache
+*.tsbuildinfo
+.vite/
+apps/poc-detection/node_modules/.tmp/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db

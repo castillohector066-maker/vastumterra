@@ -1,0 +1,106 @@
+.zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 460px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  overflow: hidden;
+  background:
+    radial-gradient(420px 220px at 50% 38%, rgba(47, 123, 255, 0.14), transparent 70%),
+    linear-gradient(rgba(125, 165, 255, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(125, 165, 255, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--panel);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.zone:hover,
+.zone:focus-visible {
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.zone:hover .iconWrap { transform: translateY(-3px); }
+
+.dragging {
+  border-color: var(--accent-2);
+  border-style: solid;
+  transform: scale(1.005);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 0 40px rgba(34, 211, 238, 0.15);
+}
+
+.iconWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 12px 32px rgba(47, 123, 255, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.iconRing {
+  position: absolute;
+  inset: -10px;
+  border-radius: 26px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.4; }
+  50%      { transform: scale(1.04); opacity: 1; }
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+.primary {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.secondary {
+  font-size: 13.5px;
+  color: var(--text-2);
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+.formats {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.formatTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .zone { min-height: 320px; }
+}
